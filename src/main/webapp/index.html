@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>XML ⇄ JSON Converter</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">
+        <span class="logo-icon">⇄</span>
+        <h1>XML <span>JSON</span> Converter</h1>
+    </div>
+
+    <div class="status">
+        <span class="status-dot"></span>
+        API Converter
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h2>Convert XML and JSON easily</h2>
+        <p>
+            Convert your data between XML and JSON formats
+            and validate XML documents using XSD.
+        </p>
+    </section>
+
+    <section class="converter">
+
+        <div class="converter-header">
+            <h3>Data Converter</h3>
+
+            <div class="tabs">
+                <button id="xmlToJsonBtn" class="tab active"
+                        onclick="setMode('xml-to-json')">
+                    XML → JSON
+                </button>
+
+                <button id="jsonToXmlBtn" class="tab"
+                        onclick="setMode('json-to-xml')">
+                    JSON → XML
+                </button>
+            </div>
+        </div>
+
+        <div class="editor-container">
+
+            <!-- INPUT -->
+            <div class="editor">
+                <div class="editor-header">
+                    <span id="inputTitle">XML Input</span>
+                    <span class="language">XML</span>
+                </div>
+
+                <textarea
+                        id="inputData"
+                        placeholder="Paste your XML here..."
+                        spellcheck="false"></textarea>
+
+                <div class="editor-footer">
+                    <button onclick="clearInput()">Clear</button>
+                    <button onclick="loadExample()">Example</button>
+                </div>
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="editor">
+                <div class="editor-header">
+                    <span id="outputTitle">JSON Output</span>
+                    <span class="language">JSON</span>
+                </div>
+
+                <textarea
+                        id="outputData"
+                        placeholder="Your converted data will appear here..."
+                        readonly
+                        spellcheck="false"></textarea>
+
+                <div class="editor-footer">
+                    <button onclick="copyOutput()">Copy</button>
+                    <button onclick="clearOutput()">Clear</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button class="convert-btn" onclick="convertData()">
+                Convert Data
+            </button>
+
+            <button class="validate-btn" onclick="validateXML()">
+                Validate XML
+            </button>
+        </div>
+
+        <div id="result" class="result">
+            Waiting for an operation...
+        </div>
+
+    </section>
+
+    <section class="info">
+        <div class="info-card">
+            <h3>XML → JSON</h3>
+            <p>Transform XML documents into JSON format.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>JSON → XML</h3>
+            <p>Convert JSON objects into XML documents.</p>
+        </div>
+
+        <div class="info-card">
+            <h3>XSD Validation</h3>
+            <p>Verify XML structure using an XSD schema.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>XML ⇄ JSON Converter | Jakarta EE Project</p>
+</footer>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
